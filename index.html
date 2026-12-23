@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITU Pulse LMS — Student Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">ITU</span>
+      <div>
+        <strong>ITU Pulse LMS</strong>
+        <small class="muted">Student-developed demo (not an official ITU system)</small>
+      </div>
+    </div>
+
+    <nav id="nav-bar" class="nav hidden">
+      <button type="button" data-view="dashboard" class="nav-btn active">Dashboard</button>
+      <button type="button" data-view="courses" class="nav-btn">Courses</button>
+      <button type="button" data-view="assignments" class="nav-btn">Assignments</button>
+      <button type="button" id="logout-btn" class="btn btn-outline">Log out</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="banner hidden" role="status"></div>
+
+    <!-- Auth View -->
+    <section id="auth-view" class="card auth-card">
+      <div class="tabs">
+        <button type="button" id="tab-login" class="tab active">Log In</button>
+        <button type="button" id="tab-register" class="tab">Register</button>
+      </div>
+
+      <form id="auth-form" class="stack">
+        <div id="name-field" class="field hidden">
+          <label for="auth-name">Full Name</label>
+          <input id="auth-name" type="text" placeholder="Ali Raza" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" required placeholder="student@itu.edu.pk" />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" />
+        </div>
+        <button type="submit" id="auth-submit" class="btn btn-primary">Log In</button>
+      </form>
+    </section>
+
+    <!-- App View -->
+    <section id="app-view" class="hidden stack-lg">
+      <div class="welcome-row">
+        <div>
+          <h1 id="welcome-title">Dashboard</h1>
+          <p id="user-meta" class="muted"></p>
+        </div>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="view-dashboard" class="view stack-lg">
+        <div class="stats-grid">
+          <div class="card stat">
+            <span class="muted">Total Courses</span>
+            <strong id="stat-courses">0</strong>
+          </div>
+          <div class="card stat">
+            <span class="muted">Total Assignments</span>
+            <strong id="stat-assignments">0</strong>
+          </div>
+          <div class="card stat">
+            <span class="muted">Completed (You)</span>
+            <strong id="stat-completed">0</strong>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Upcoming Assignments</h2>
+            <ul id="dashboard-upcoming" class="list"></ul>
+          </div>
+          <div class="card">
+            <h2>Course Highlights</h2>
+            <ul id="dashboard-courses" class="list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses View -->
+      <div id="view-courses" class="view hidden stack-lg">
+        <div class="grid-2">
+          <form id="course-form" class="card stack">
+            <h2>Add / Manage Course</h2>
+            <div class="field">
+              <label for="course-code">Course Code</label>
+              <input id="course-code" type="text" required placeholder="CS150" />
+            </div>
+            <div class="field">
+              <label for="course-name">Course Name</label>
+              <input id="course-name" type="text" required placeholder="ICT & AI" />
+            </div>
+            <div class="field">
+              <label for="course-instructor">Instructor Name</label>
+              <input id="course-instructor" type="text" required placeholder="Sarfraz Raza" />
+            </div>
+            <div class="field">
+              <label for="course-desc">Description</label>
+              <textarea id="course-desc" rows="3" required placeholder="Fundamentals of computing, web systems, and AI."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Course</button>
+          </form>
+
+          <div class="card">
+            <h2>Available ITU Courses</h2>
+            <div id="course-list" class="stack"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Details View -->
+      <div id="view-course-detail" class="view hidden stack-lg">
+        <button type="button" id="back-to-courses" class="btn btn-outline">← Back to Courses</button>
+        <div id="course-detail-card" class="card stack"></div>
+        <div class="card stack">
+          <h2>Course Assignments</h2>
+          <ul id="course-detail-assignments" class="list"></ul>
+        </div>
+      </div>
+
+      <!-- Assignments View -->
+      <div id="view-assignments" class="view hidden stack-lg">
+        <div class="grid-2">
+          <form id="assignment-form" class="card stack">
+            <h2>Create Assignment</h2>
+            <div class="field">
+              <label for="assignment-course">Course</label>
+              <select id="assignment-course" required></select>
+            </div>
+            <div class="field">
+              <label for="assignment-title">Title</label>
+              <input id="assignment-title" type="text" required placeholder="Lab 14 LMS Deployment" />
+            </div>
+            <div class="field">
+              <label for="assignment-due">Deadline</label>
+              <input id="assignment-due" type="date" required />
+            </div>
+            <div class="field">
+              <label for="assignment-desc">Description</label>
+              <textarea id="assignment-desc" rows="3" required placeholder="Deploy and verify Firestore persistence."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Assignment</button>
+          </form>
+
+          <div class="card">
+            <h2>All Assignments</h2>
+            <ul id="assignment-list" class="list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
